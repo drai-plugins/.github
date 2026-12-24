@@ -1,0 +1,53 @@
+name: Something is wrong
+description: A plugin does not do what its page says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: For a security problem use the **Security** tab of this repository instead.
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin and version
+      description: As `claude plugin list` or `codex plugin list` shows them.
+      placeholder: dforge 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - Claude Code in a terminal
+        - Claude Code in the desktop app
+        - Claude Code in an editor
+        - Codex
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Version of the app, and your system
+      description: The app's version is what `claude --version` or `codex --version` prints.
+      placeholder: 2.1.345, Windows 11 with Git Bash
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it?
+      description: The fewest steps that show it.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Take out tokens, webhook addresses and keys first.
+      render: text
